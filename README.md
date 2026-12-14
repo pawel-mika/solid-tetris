@@ -6,16 +6,19 @@ Just to practise and fun.
 
 This is still work in progress, until I will have the time, ideas and strength to add new features:)
 
-## Usage of the project
+## Development
 
-Pretty standard workflow:
+Requires Node.js 22+ and `pnpm`.
 
-``` bash
-* git clone repo
-* cd into/folder
-* npm install
-* npm run dev
+```bash
+pnpm install              # install dependencies
+pnpm run dev              # dev server at http://localhost:5000/solid-tetris/
+pnpm exec tsc --noEmit    # type-check
+pnpm run build            # production build to dist/
+pnpm run serve            # preview production build
 ```
+
+Deploy to GitHub Pages runs from `master` (or manually via `./deploy.sh`).
 
 ## Playing the game
 
