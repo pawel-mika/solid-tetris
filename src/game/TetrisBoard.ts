@@ -315,15 +315,14 @@ const createTetrisBoard = (): TetrisBoard => {
     }
 
     const drawPerkOnScreen = (screen: TScreen): TScreen => {
-        const takenPixels = ScreenUtils.getTakenPixelsCount(screen);
-        const drawnPerkPixelIndex = MiscUtils.getRandom(0, takenPixels - 1, 0);
-        if(takenPixels === 0 || drawnPerkPixelIndex < 0) {
+        const eligiblePixels = ScreenUtils.getTakenPixels(screen).filter((pixel) => !pixel.perk);
+        if (eligiblePixels.length === 0) {
             return screen;
         }
+        const target = eligiblePixels[MiscUtils.getRandom(0, eligiblePixels.length - 1, 0)];
         const newRandomPerk = PerkFactory.getRandomPerk();
-        ScreenUtils.getTakenPixels(screen)[drawnPerkPixelIndex].perk = newRandomPerk;
         return screen.map((row) => {
-            row.pixels = row.pixels.map((pixel) => pixel.perk === newRandomPerk ? {...pixel} : pixel);
+            row.pixels = row.pixels.map((pixel) => pixel === target ? {...pixel, perk: newRandomPerk} : pixel);
             return row;
         });
     }
